@@ -1,0 +1,12 @@
+[Unit]
+Description=Check Homestead listing alert email every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:0/5:00 America/Chicago
+Persistent=true
+RandomizedDelaySec=20
+AccuracySec=10
+Unit=homestead-scout-gmail.service
+
+[Install]
+WantedBy=timers.target

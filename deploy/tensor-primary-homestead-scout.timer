@@ -1,0 +1,17 @@
+[Unit]
+Description=Tensor primary Homestead Scout email checks every five minutes
+ConditionPathIsSymbolicLink=/data/primary/scalar/active
+ConditionPathExists=/data/standby/scalar/fences/single-primary.json
+ConditionPathExists=/data/standby/scalar/fences/PROMOTION_CONFIRMED
+ConditionPathExists=/data/standby/scalar/fences/SCALAR_QUIESCED
+ConditionPathExists=/data/standby/scalar/fences/WRITERS_EXPLICITLY_ENABLED
+
+[Timer]
+OnCalendar=*-*-* *:0/5:00 America/Chicago
+Persistent=true
+RandomizedDelaySec=20
+AccuracySec=10
+Unit=tensor-primary-homestead-scout.service
+
+[Install]
+WantedBy=tensor-primary-writers.target

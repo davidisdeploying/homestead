@@ -1,0 +1,12 @@
+[Unit]
+Description=Reconcile tracked-listing changes and email alerts every minute
+
+[Timer]
+OnCalendar=*-*-* *:0/1:00
+RandomizedDelaySec=5
+AccuracySec=10
+Persistent=true
+Unit=tensor-primary-homestead-monitor.service
+
+[Install]
+WantedBy=timers.target

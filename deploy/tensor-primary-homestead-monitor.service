@@ -1,0 +1,24 @@
+[Unit]
+Description=Homestead tracked-listing monitor and notification outbox
+After=network-online.target tensor-primary-homestead.service
+Wants=network-online.target
+ConditionPathIsSymbolicLink=/data/primary/scalar/active
+ConditionPathExists=/data/standby/scalar/fences/single-primary.json
+ConditionPathExists=/data/standby/scalar/fences/PROMOTION_CONFIRMED
+ConditionPathExists=/data/standby/scalar/fences/SCALAR_QUIESCED
+ConditionPathExists=/data/standby/scalar/fences/WRITERS_EXPLICITLY_ENABLED
+
+[Service]
+Type=oneshot
+WorkingDirectory=/data/primary/scalar/active/release/repos/homestead
+ExecStart=/data/standby/scalar/runtime/mise/installs/python/3.13.5/bin/python3 monitor_worker.py
+Environment=HOMESTEAD_DATA_DIR=/data/primary/scalar/active/state/homestead
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/data/primary/scalar/active/state/homestead/monitor /data/standby/scalar/secrets/homestead-monitor-mail
+TimeoutStartSec=120
+MemoryMax=256M
+TasksMax=64
